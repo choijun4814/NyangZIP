@@ -16,6 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip NyangZIP.zip
+        run: |
+          unzip -oq NyangZIP.zip
+          ls -la
+          test -f gradlew || { echo "gradlew not found - zip layout differs"; find . -maxdepth 2 -name gradlew; exit 1; }
+
       - name: Fetch 7-Zip sources (26.06, d3296e3)
         run: |
           rm -rf app/src/main/cpp/7zip
